@@ -26,7 +26,7 @@ def get_page(
     headers = headers if headers is not None else {}
     # Unpack the defaults first so the user provided ones can override them.
     headers = {**DEFAULT_HEADERS, **headers}
-    resp = requests.get(url, params=params, headers=headers)
+    resp = requests.get(url, params=params, headers=headers, timeout=60)
     logging.debug(f"Sending GET to {resp.url}")
     if resp.status_code != 200:
         # TODO: Update logger

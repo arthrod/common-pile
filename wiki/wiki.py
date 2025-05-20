@@ -718,7 +718,7 @@ def parse_wikitext(
     r = requests.post(
         f"{host}:{port}",
         json={"wikitext": text, "id": doc_id, "source": source},
-    )
+    timeout=60)
     # This is technaially for the server to send the client when the client has
     # timed out, but there isn't a server side timeout code. 504 is for when the
     # server is a proxy, not just long running.
