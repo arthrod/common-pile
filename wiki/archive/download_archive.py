@@ -5,13 +5,13 @@ import functools
 import json
 import multiprocessing.dummy as mp
 import os
-import random
 
 import internetarchive
 import pyunpack
 import utils
 
 from licensed_pile import logs
+import secrets
 
 parser = argparse.ArgumentParser(
     description="Download wiki dumps from the internet archive."
@@ -145,7 +145,7 @@ def main(args):
         # Not true shuffling as the number of permutations for so many wikis
         # is much larger than the period of the RNG (python breaks after ~2100)
         # but we aren't doing crypto so it isn't an issue.
-        random.shuffle(wiki_metadata)
+        secrets.SystemRandom().shuffle(wiki_metadata)
         wiki_metadata = wiki_metadata[: args.test_run]
 
     if args.num_workers and args.worker_id:

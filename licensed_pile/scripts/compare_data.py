@@ -3,7 +3,6 @@
 import collections
 import glob
 import json
-import random
 import textwrap
 from enum import Enum
 
@@ -11,6 +10,7 @@ import smart_open
 import streamlit as st
 
 from licensed_pile import utils
+import secrets
 
 st.set_page_config(page_title="Compare", layout="wide")
 st.title("Compare different versions of dolma formatted data.")
@@ -193,7 +193,7 @@ with b1:
     st.button("next", on_click=update_index, args=[1])
     # random.randint is inclusive :/
     st.button(
-        "random", on_click=set_index, args=[random.randint(0, len(by_position) - 1)]
+        "random", on_click=set_index, args=[secrets.SystemRandom().randint(0, len(by_position) - 1)]
     )
 # Jump around widgets
 with b2:

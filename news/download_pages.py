@@ -5,12 +5,12 @@ import functools
 import json
 import multiprocessing.dummy as mp
 import os
-import random
 import time
 
 import utils
 
 from licensed_pile import logs, scrape
+import secrets
 
 parser = argparse.ArgumentParser(description="Download pages from a news site.")
 parser.add_argument(
@@ -99,8 +99,8 @@ def main(args):
 
     if args.test_run:
         logger.info(f"Test Run, only downloading {args.test_run} random pages.")
-        random.seed(42)
-        random.shuffle(page_index)
+        secrets.SystemRandom().seed(42)
+        secrets.SystemRandom().shuffle(page_index)
         page_index = page_index[: args.test_run]
 
     # Download all pages

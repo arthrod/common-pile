@@ -7,9 +7,8 @@ answers were accepted, the sort would be result in the being in the same order
 they were in originally.
 """
 
-import random
-
 from preprocess import Answer, vote_sort
+import secrets
 
 
 def test_vote_sort_low_accepted_is_first():
@@ -45,13 +44,13 @@ def test_vote_sort_no_accepted_is_ordered():
         Answer(
             authors=[],
             comments=[],
-            score=random.randint(10, 1000),
+            score=secrets.SystemRandom().randint(10, 1000),
             accepted=False,
             date="",
             license="",
             text="",
         )
-        for _ in range(random.randint(5, 10))
+        for _ in range(secrets.SystemRandom().randint(5, 10))
     ]
     prev_score = 100000
     for answer in vote_sort(answers):
