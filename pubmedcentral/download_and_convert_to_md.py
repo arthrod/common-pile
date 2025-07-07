@@ -14,6 +14,7 @@ from tqdm import tqdm
 
 from licensed_pile import logs
 from licensed_pile.scrape import get_page
+from security import safe_command
 
 parser = argparse.ArgumentParser(description="Convert xml documents to markdown.")
 parser.add_argument("--filelist", help="The path to the filelist.txt file.")
@@ -205,7 +206,7 @@ def extract_and_convert_tarball(t: str, output_dir: str):
             f"{pmcid}.md",
             "--wrap=none",
         ]
-        subprocess.run(options)
+        safe_command.run(subprocess.run, options)
 
         # remove extracted files
         os.rename(f"{pmcid}.md", f"{output_dir}/{pmcid}.md")
