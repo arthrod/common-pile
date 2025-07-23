@@ -2,9 +2,8 @@
 
 import logging
 from typing import Dict, Optional
-
-import requests
 from tenacity import retry, stop_after_attempt, wait_random_exponential
+from security import safe_requests
 
 # A user agent that says we are compatible with most websites (most browsers
 # start with Mozilla/5.0) and also tells that we are a bot and includes a link
@@ -26,7 +25,7 @@ def get_page(
     headers = headers if headers is not None else {}
     # Unpack the defaults first so the user provided ones can override them.
     headers = {**DEFAULT_HEADERS, **headers}
-    resp = requests.get(url, params=params, headers=headers)
+    resp = safe_requests.get(url, params=params, headers=headers)
     logging.debug(f"Sending GET to {resp.url}")
     if resp.status_code != 200:
         # TODO: Update logger
