@@ -8,12 +8,12 @@ import shutil
 import subprocess
 import tarfile
 import traceback
-import xml.etree.ElementTree as ET
 
 from tqdm import tqdm
 
 from licensed_pile import logs
 from licensed_pile.scrape import get_page
+import defusedxml.ElementTree
 
 parser = argparse.ArgumentParser(description="Convert xml documents to markdown.")
 parser.add_argument("--filelist", help="The path to the filelist.txt file.")
@@ -119,7 +119,7 @@ def get_authors_and_date(nxml_file: str, pmcid: str):
     authors = []
     date_created = None
 
-    tree = ET.parse(nxml_file)
+    tree = defusedxml.ElementTree.parse(nxml_file)
 
     # search for author tags
     for author in tree.findall(".//contrib[@contrib-type='author']"):
