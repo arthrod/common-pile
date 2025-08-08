@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 import urllib.parse
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree
 
 parser = argparse.ArgumentParser(description="Generate a list of urls to download.")
 parser.add_argument(
@@ -18,7 +18,7 @@ def to_download(url, base_url: str = "https://archive.org/download/stackexchange
 
 
 def main(args):
-    tree = ET.parse(args.sites)
+    tree = defusedxml.ElementTree.parse(args.sites)
     root = tree.getroot()
     urls = (child.attrib["Url"] for child in root)
     dl = map(to_download, urls)

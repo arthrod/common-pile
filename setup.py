@@ -63,6 +63,7 @@ setup(
         "requests>=2.13",
         "tenacity",
         "lxml",
+        "defusedxml==0.7.1",
     ],
     entry_points={
         "console_scripts": [

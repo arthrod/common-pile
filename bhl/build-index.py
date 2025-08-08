@@ -4,10 +4,10 @@ import argparse
 import json
 import logging
 import os
-import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 from tqdm.auto import tqdm
+import defusedxml.ElementTree
 
 logging.basicConfig(
     level=logging.INFO,
@@ -37,7 +37,7 @@ def main(args):
     index = defaultdict(list)
 
     logging.info(f"Loading metadata file from {args.metadata_file}")
-    metadata = ET.parse(args.metadata_file).getroot()
+    metadata = defusedxml.ElementTree.parse(args.metadata_file).getroot()
 
     num_entries = 0
     pbar = tqdm(metadata)
